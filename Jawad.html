@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✦ aesthetic · personal site ✦</title>
+  <!-- Google Font (unique & playful) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fde9f0 0%, #fce4ec 40%, #f8e8ff 100%);
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #3d2c3b;
+      line-height: 1.5;
+    }
+
+    /* main card – vibrant glassmorphism */
+    .site-card {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 240, 245, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 60px 60px 60px 60px;
+      padding: 2.5rem 2.8rem;
+      box-shadow: 0 25px 50px -8px rgba(180, 100, 140, 0.3),
+                  0 0 0 1px rgba(255, 220, 240, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    /* header with edit toggle */
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .title-group h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #b7417c, #8f3b76, #6a4e7a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 12px rgba(200, 120, 180, 0.2);
+    }
+
+    .title-group i {
+      font-size: 2.4rem;
+      color: #b44a7a;
+      filter: drop-shadow(0 4px 6px rgba(200, 80, 140, 0.3));
+    }
+
+    .edit-toggle {
+      background: rgba(255, 215, 235, 0.6);
+      backdrop-filter: blur(4px);
+      border: 1px solid #ffc1d6;
+      border-radius: 60px;
+      padding: 0.6rem 1.6rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #5e3a4e;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 4px 10px rgba(230, 140, 180, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .edit-toggle i {
+      font-size: 1.2rem;
+      color: #b24b78;
+    }
+
+    .edit-toggle:hover {
+      background: #ffd9e8;
+      transform: scale(1.02);
+      box-shadow: 0 8px 18px rgba(210, 120, 170, 0.3);
+      border-color: #df8cb0;
+    }
+
+    .edit-toggle.editing {
+      background: #d4b0d9;
+      border-color: #a97aa8;
+      color: #2f1f2b;
+    }
+
+    /* editable sections */
+    .editable {
+      transition: all 0.15s;
+      border-radius: 28px;
+      padding: 0.2rem 0.6rem;
+      margin: 0 -0.6rem;
+    }
+
+    .editable:focus {
+      outline: 2px dashed #d87fae;
+      background: rgba(255, 220, 240, 0.4);
+      box-shadow: 0 0 0 6px rgba(235, 160, 200, 0.2);
+    }
+
+    /* bio / about */
+    .bio-area {
+      background: rgba(255, 235, 245, 0.5);
+      border-radius: 48px;
+      padding: 1.8rem 2.2rem;
+      margin-bottom: 2.8rem;
+      border: 1px solid rgba(255, 210, 225, 0.6);
+      backdrop-filter: blur(4px);
+      box-shadow: inset 0 2px 6px rgba(255, 200, 220, 0.3);
+    }
+
+    .bio-area p {
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      color: #3d2a38;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .bio-area .editable {
+      font-size: 1.5rem;
+    }
+
+    /* photo grid – vibrant & aesthetic */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0 2rem;
+    }
+
+    .photo-item {
+      background: rgba(255, 235, 245, 0.5);
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+      padding: 0.8rem 0.8rem 1.2rem;
+      box-shadow: 0 12px 28px -8px rgba(170, 100, 140, 0.15),
+                  0 0 0 1px rgba(255, 220, 235, 0.5);
+      transition: 0.2s;
+      text-align: center;
+      border: 1px solid rgba(255, 200, 215, 0.3);
+    }
+
+    .photo-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 32px -10px #cfa0be;
+      border-color: #f5b8d0;
+    }
+
+    .photo-item img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 32px;
+      background: #fbdbe8;
+      box-shadow: 0 4px 10px rgba(140, 70, 100, 0.1);
+      transition: 0.2s;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .photo-item .photo-label {
+      margin-top: 0.7rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #4b3243;
+      letter-spacing: -0.2px;
+      background: rgba(255, 215, 225, 0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 40px;
+      display: inline-block;
+      backdrop-filter: blur(2px);
+    }
+
+    .photo-item .editable {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* extra data row (editable) */
+    .extra-data {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem 3.5rem;
+      margin: 2.8rem 0 1.2rem;
+      padding: 1.5rem 2rem;
+      background: rgba(255, 225, 240, 0.4);
+      border-radius: 80px;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 200, 220, 0.4);
+    }
+
+    .extra-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #3d2a38;
+    }
+
+    .extra-item i {
+      font-size: 1.8rem;
+      color: #b85383;
+      filter: drop-shadow(0 2px 4px #e2aac4);
+    }
+
+    .extra-item .editable {
+      font-size: 1.3rem;
+      min-width: 60px;
+    }
+
+    /* footer / small */
+    .footer-note {
+      margin-top: 2.2rem;
+      text-align: right;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      color: #6e4f62;
+      letter-spacing: 0.5px;
+      border-top: 1px solid rgba(200, 150, 175, 0.2);
+      padding-top: 1.2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 650px) {
+      .site-card { padding: 1.8rem; }
+      .title-group h1 { font-size: 2.2rem; }
+      .bio-area p { font-size: 1.2rem; }
+      .extra-data { gap: 1rem; flex-direction: column; align-items: center; }
+      .photo-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    }
+
+    @media (max-width: 450px) {
+      .header-row { flex-direction: column; align-items: start; gap: 1rem; }
+      .edit-toggle { align-self: flex-start; }
+    }
+
+    /* make images placeholders – but you can replace src */
+    .photo-item img[src=""] {
+      background: linear-gradient(135deg, #fad0e3, #f7c8db);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7a4b62;
+    }
+
+    /* edit mode highlight */
+    .editable-hint {
+      font-size: 0.8rem;
+      color: #b27892;
+      margin-left: 8px;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .edit-mode .editable {
+      background: rgba(255, 215, 230, 0.2);
+      border-radius: 20px;
+      padding: 0.2rem 0.8rem;
+    }
+
+    .edit-mode .editable:focus {
+      background: rgba(255, 200, 220, 0.5);
+    }
+  </style>
+</head>
+<body>
+<div class="site-card" id="app">
+  <!-- header with edit toggle -->
+  <div class="header-row">
+    <div class="title-group">
+      <i class="fas fa-crown" style="color: #c75484;"></i>
+      <h1>✦ Jawad Ali Khan ✦</h1>
+    </div>
+    <button class="edit-toggle" id="editToggle">
+      <i class="fas fa-pen-fancy"></i> <span id="editLabel">edit</span>
+    </button>
+  </div>
+
+  <!-- bio / about (editable) -->
+  <div class="bio-area">
+    <p>
+      <span class="editable" contenteditable="false" id="bioText">✨ Dreamer · Photographer · Nature Lover ✨<br> ︎︎︎︎☁️  always wandering with a camera  ☁️</span>
+    </p>
+  </div>
+
+  <!-- photo grid (editable labels & images) -->
+  <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin: 0 0 0.5rem 0;">
+    <span style="font-size: 1.8rem; font-weight: 600; color: #5d3b50; letter-spacing: -0.5px; background: rgba(255,200,215,0.2); padding: 0.2rem 1.8rem 0.2rem 0.8rem; border-radius: 60px;">
+      <i class="fas fa-images" style="margin-right: 12px; color: #b44a78;"></i> Photos of "Nowshera"
+    </span>
+    <span style="font-size: 0.9rem; opacity: 0.7; color: #7c5370;"><i class="fas fa-edit"></i> click text to edit</span>
+  </div>
+
+  <div class="photo-grid" id="photoGrid">
+    <!-- photo 1 -->
+    <div class="photo-item">
+      <img src="https://picsum.photos/id/1015/400/400" alt="photo 1" loading="lazy">
+      <div class="photo-label">
+        <span class="editable" contenteditable="false" data-label="1">🌿 Jogging Track</span>
+      </div>
+    </div>
+    <!-- photo 2 -->
+    <div class="photo-item">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.KCzrGSNnPcW_UgxActkF6QHaEH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="photo 2" loading="lazy">
+      <div class="photo-label">
+        <span class="editable" contenteditable="false" data-label="2">🌊 Green Trees</span>
+      </div>
+    </div>
+    <!-- photo 3 -->
+    <div class="photo-item">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.ob1gnHZvIcB9u2IG6w6XbAHaFq?r=0&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <div class="photo-label">
+        <span class="editable" contenteditable="false" data-label="3">☕️ lazy mornings</span>
+      </div>
+    </div>
+    <!-- photo 4 -->
+    <div class="photo-item">
+      <img src="https://picsum.photos/id/1024/400/400" alt="photo 4" loading="lazy">
+      <div class="photo-label">
+        <span class="editable" contenteditable="false" data-label="4">🌅 golden hour</span>
+      </div>
+    </div>
+    <!-- photo 5 (extra) -->
+    <div class="photo-item">
+      <img src="https://scholar.googleusercontent.com/citations?view_op=view_photo&user=iJI08F8AAAAJ&citpid=13">
+      <div class="photo-label">
+        <span class="editable" contenteditable="false" data-label="5">🌸 cherry bliss</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- extra data row (editable) -->
+  <div class="extra-data">
+    <div class="extra-item">
+      <i class="fas fa-map-pin"></i>
+      <span class="editable" contenteditable="false" id="location">berlin · lisbon</span>
+    </div>
+    <div class="extra-item">
+      <i class="fas fa-heart"></i>
+      <span class="editable" contenteditable="false" id="mood">✨ always dreaming</span>
+    </div>
+    <div class="extra-item">
+      <i class="fas fa-camera-retro"></i>
+      <span class="editable" contenteditable="false" id="camera">📷 film & digital</span>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-asterisk" style="color: #b85682;"></i>  click edit · then tap any text to change  <i class="fas fa-asterisk" style="color: #b85682;"></i>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const editToggle = document.getElementById('editToggle');
+    const editLabel = document.getElementById('editLabel');
+    const editableElements = document.querySelectorAll('.editable');
+    const siteCard = document.querySelector('.site-card');
+
+    let isEditing = false;
+
+    // function to set edit mode
+    function setEditMode(enable) {
+      isEditing = enable;
+      editableElements.forEach(el => {
+        el.contentEditable = enable ? 'plaintext-only' : 'false'; 
+        // 'plaintext-only' prevents rich text, keeps clean
+        if (enable) {
+          el.setAttribute('contenteditable', 'plaintext-only');
+        } else {
+          el.setAttribute('contenteditable', 'false');
+        }
+      });
+      // visual feedback
+      if (enable) {
+        siteCard.classList.add('edit-mode');
+        editToggle.classList.add('editing');
+        editLabel.textContent = 'save';
+        editToggle.innerHTML = '<i class="fas fa-check-circle"></i> <span id="editLabel">save</span>';
+      } else {
+        siteCard.classList.remove('edit-mode');
+        editToggle.classList.remove('editing');
+        editLabel.textContent = 'edit';
+        editToggle.innerHTML = '<i class="fas fa-pen-fancy"></i> <span id="editLabel">edit</span>';
+      }
+    }
+
+    // toggle edit
+    editToggle.addEventListener('click', function(e) {
+      e.preventDefault();
+      setEditMode(!isEditing);
+    });
+
+    // set initial state (not editing)
+    setEditMode(false);
+
+    // optional: keep edits saved locally? just for demo, but we store in localStorage if you want.
+    // we'll also save data on 'blur' or when toggling off? 
+    // For simplicity we just let it stay, but we can add a auto-save to localStorage
+    // so that changes persist on reload.
+    function saveContentToLocalStorage() {
+      const data = {};
+      editableElements.forEach(el => {
+        const id = el.id || el.getAttribute('data-label') || el.innerText.slice(0, 10);
+        // use a unique key based on position or id
+        let key = el.id;
+        if (!key) {
+          // if no id, use parent info
+          const parent = el.closest('.photo-item') ? 'photo-' + (el.getAttribute('data-label') || 'label') : 'general';
+          const index = Array.from(editableElements).indexOf(el);
+          key = `editable-${parent}-${index}`;
+        }
+        data[key] = el.innerText;
+      });
+      localStorage.setItem('aestheticSiteData', JSON.stringify(data));
+    }
+
+    function loadContentFromLocalStorage() {
+      const stored = localStorage.getItem('aestheticSiteData');
+      if (!stored) return;
+      try {
+        const data = JSON.parse(stored);
+        editableElements.forEach(el => {
+          let key = el.id;
+          if (!key) {
+            const parent = el.closest('.photo-item') ? 'photo-' + (el.getAttribute('data-label') || 'label') : 'general';
+            const index = Array.from(editableElements).indexOf(el);
+            key = `editable-${parent}-${index}`;
+          }
+          if (data[key] !== undefined) {
+            el.innerText = data[key];
+          }
+        });
+      } catch (e) {}
+    }
+
+    // save on blur (when user stops editing each field)
+    editableElements.forEach(el => {
+      el.addEventListener('blur', function() {
+        if (isEditing) {
+          saveContentToLocalStorage();
+        }
+      });
+      // also on keydown maybe, but blur is fine
+    });
+
+    // also save when toggling off edit mode (if changes)
+    const originalSetEdit = setEditMode;
+    setEditMode = function(enable) {
+      if (!enable && isEditing) {
+        // turning off editing -> save
+        saveContentToLocalStorage();
+      }
+      originalSetEdit(enable);
+    };
+
+    // override toggle to use new setEditMode
+    editToggle.addEventListener('click', function(e) {
+      e.preventDefault();
+      setEditMode(!isEditing);
+    });
+
+    // load saved data on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadContentFromLocalStorage();
+    });
+
+    // little extra: if user double-clicks an image, they can replace src? 
+    // but we keep it simple, we only edit text.
+    // For image replacement, you can right-click -> inspect or we add a simple prompt?
+    // We'll add a subtle hint: double click image to change url (optional)
+    const images = document.querySelectorAll('.photo-item img');
+    images.forEach(img => {
+      img.addEventListener('dblclick', function(e) {
+        if (!isEditing) return;
+        const newSrc = prompt('✨ change image URL (paste link):', this.src);
+        if (newSrc && newSrc.trim() !== '') {
+          this.src = newSrc.trim();
+          // save to localStorage? we store image urls too
+          const imgData = JSON.parse(localStorage.getItem('aestheticImageData') || '{}');
+          const parent = this.closest('.photo-item');
+          const index = Array.from(document.querySelectorAll('.photo-item')).indexOf(parent);
+          imgData[index] = newSrc.trim();
+          localStorage.setItem('aestheticImageData', JSON.stringify(imgData));
+        }
+      });
+    });
+
+    // load saved image urls
+    function loadImagesFromStorage() {
+      const stored = localStorage.getItem('aestheticImageData');
+      if (!stored) return;
+      try {
+        const imgData = JSON.parse(stored);
+        const items = document.querySelectorAll('.photo-item');
+        items.forEach((item, idx) => {
+          if (imgData[idx] !== undefined) {
+            const img = item.querySelector('img');
+            if (img) img.src = imgData[idx];
+          }
+        });
+      } catch (e) {}
+    }
+    window.addEventListener('DOMContentLoaded', loadImagesFromStorage);
+
+    // also save images on change (already saved on double click)
+    // and also we can save on blur? but images are editable.
+    console.log('✨ vibrant aesthetic site ready!');
+  })();
+</script>
+</body>
+</html>
